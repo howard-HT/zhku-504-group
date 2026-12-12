@@ -1,0 +1,58 @@
+/*
+ * 军帐与沙盘共用的纸墨色板。
+ * 1440×900 baseline; all colours, sizes and spacing come from this file.
+ */
+:root {
+  /* 纸与墨 */
+  --bg: #f2e8d0;
+  --surface: #f8f0dc;
+  --surface-quiet: rgba(252, 246, 231, 0.42);
+  --surface-card: rgba(255, 252, 242, 0.55);
+  --ink: #29241d;
+  --ink-2: #4b4033;
+  --ink-3: #6b5c46;
+  --rule: rgba(120, 95, 55, 0.42);
+  --rule-soft: rgba(120, 95, 55, 0.22);
+
+  /* 强调：只做结构标记 */
+  --zhu: #a33122;
+  --zhu-deep: #7d1e12;
+  --zhu-wash: rgba(163, 43, 28, 0.06);
+  --warn: #82541a;
+  --seal-ink: #f7ebcf;
+  --focus-ring: #7d1e12;
+
+  /* 语义 */
+  --han: #39576a;
+  --zhao: #8b4737;
+  --disabled-ink: #6b5c46;
+
+  /* 字 */
+  --font-title: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  --font-body: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+  --font-quote: "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif CJK SC", serif;
+  --font-num: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+
+  /* 字阶：1440 基准，1920 投影 ×1.33 */
+  --fs-display: 38px;
+  --fs-h2: 20px;
+  --fs-h3: 14.5px;
+  --fs-body: 14px;
+  --fs-small: 12px;
+  --fs-micro: 10px;
+  --fs-num-xl: 29px;
+  --fs-num-lg: 22px;
+  --lh-body: 1.55;
+  --tracking-cn: 0.12em;
+
+  /* 间距 / 线 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 0;
+  --border: 1px solid var(--rule);
+  --border-soft: 1px solid var(--rule-soft);
+}

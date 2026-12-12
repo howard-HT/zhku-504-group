@@ -1,0 +1,219 @@
+﻿{
+    "target":  "背水之前 · 井陉之战",
+    "url":  "file:///C:/Users/USER/Desktop/beishui-app/resources/app.asar/dist/index.html",
+    "steps":  [
+                  {
+                      "step":  "boot",
+                      "at":  "22:26:09",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A1-MARCH\",\"action-A1-SCOUT\",\"action-A1-FEINT\"],\"debrief\":false,\"score\":null,\"status\":\"R1 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"no-save\"}"
+                  },
+                  {
+                      "step":  "after-key-1",
+                      "at":  "22:26:11",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A2-INTERCEPT\",\"action-A2-BRIBE\",\"action-A2-NOSCOUT\"],\"debrief\":false,\"score\":null,\"status\":\"R2 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"no-save\"}"
+                  },
+                  {
+                      "step":  "after-save",
+                      "at":  "22:26:12",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A2-INTERCEPT\",\"action-A2-BRIBE\",\"action-A2-NOSCOUT\"],\"debrief\":false,\"score\":null,\"status\":\"已保存 · 22:26（只存在本机）\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "after-advance",
+                      "at":  "22:26:14",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A3-RUSH\",\"action-A3-STEADY\",\"action-A3-SPLIT\"],\"debrief\":false,\"score\":null,\"status\":\"R3 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "after-load",
+                      "at":  "22:26:15",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A2-INTERCEPT\",\"action-A2-BRIBE\",\"action-A2-NOSCOUT\"],\"debrief\":false,\"score\":null,\"status\":\"已读取 · 22:26\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:17",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A3-RUSH\",\"action-A3-STEADY\",\"action-A3-SPLIT\"],\"debrief\":false,\"score\":null,\"status\":\"R3 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:18",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A4-BACKWATER\",\"action-A4-TERRAIN\",\"action-A4-HALF\"],\"debrief\":false,\"score\":null,\"status\":\"R4 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:19",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A5-WEAKNESS\",\"action-A5-PROVOKE\",\"action-A5-HIDEBANNER\"],\"debrief\":false,\"score\":null,\"status\":\"R5 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:20",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A6-STORM\",\"action-A6-WAIT\",\"action-A6-FEIGN\"],\"debrief\":false,\"score\":null,\"status\":\"R6 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:21",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A7-WITHDRAW\",\"action-A7-HOLD\",\"action-A7-CHARGE\"],\"debrief\":false,\"score\":null,\"status\":\"R7 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:22",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A8-COMMIT-NOW\",\"action-A8-WAIT-ALL\"],\"debrief\":false,\"score\":null,\"status\":\"R8 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:23",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A9-FLAGTOWER\",\"action-A9-GATE\",\"action-A9-FIRE\"],\"debrief\":false,\"score\":null,\"status\":\"R9 · 决策 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:24",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A12-BACKWATER\",\"action-A12-CAVALRY\",\"action-A12-FORESIGHT\"],\"debrief\":false,\"score\":null,\"status\":\"R12 · 归因 · 进度只保存在本机\",\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "turn-",
+                      "at":  "22:26:25",
+                      "state":  "{\"turn\":null,\"actions\":[],\"debrief\":true,\"score\":\"34\",\"status\":null,\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "already-debrief",
+                      "at":  "22:26:25",
+                      "state":  "{\"turn\":null,\"actions\":[],\"debrief\":true,\"score\":\"34\",\"status\":null,\"errors\":[],\"save\":\"has-save\"}"
+                  },
+                  {
+                      "step":  "after-restart",
+                      "at":  "22:26:27",
+                      "state":  "{\"turn\":null,\"actions\":[\"action-A1-MARCH\",\"action-A1-SCOUT\",\"action-A1-FEINT\"],\"debrief\":false,\"score\":null,\"status\":\"已重新开始 · 本机存档已清除\",\"errors\":[],\"save\":\"no-save\"}"
+                  }
+              ],
+    "final":  {
+                  "turn":  null,
+                  "actions":  [
+                                  "action-A1-MARCH",
+                                  "action-A1-SCOUT",
+                                  "action-A1-FEINT"
+                              ],
+                  "debrief":  false,
+                  "score":  null,
+                  "status":  "已重新开始 · 本机存档已清除",
+                  "errors":  [
+
+                             ],
+                  "save":  "no-save"
+              },
+    "console_events":  [
+                           {
+                               "method":  "Runtime.executionContextCreated",
+                               "params":  {
+                                              "context":  {
+                                                              "id":  14,
+                                                              "origin":  "file://",
+                                                              "name":  "Electron Isolated Context",
+                                                              "uniqueId":  "8930670602596634997.-268200418967431826",
+                                                              "auxData":  {
+                                                                              "isDefault":  false,
+                                                                              "type":  "isolated",
+                                                                              "frameId":  "D479E20C24C6F0CD3AFC375714E9BD01"
+                                                                          }
+                                                          }
+                                          }
+                           },
+                           {
+                               "method":  "Runtime.executionContextCreated",
+                               "params":  {
+                                              "context":  {
+                                                              "id":  13,
+                                                              "origin":  "file://",
+                                                              "name":  "",
+                                                              "uniqueId":  "5278795754634365875.1521554958200048807",
+                                                              "auxData":  {
+                                                                              "isDefault":  true,
+                                                                              "type":  "default",
+                                                                              "frameId":  "D479E20C24C6F0CD3AFC375714E9BD01"
+                                                                          }
+                                                          }
+                                          }
+                           },
+                           {
+                               "method":  "Page.frameStartedLoading",
+                               "params":  {
+                                              "frameId":  "D479E20C24C6F0CD3AFC375714E9BD01"
+                                          }
+                           },
+                           {
+                               "method":  "Runtime.executionContextsCleared",
+                               "params":  {
+
+                                          }
+                           },
+                           {
+                               "method":  "Page.frameNavigated",
+                               "params":  {
+                                              "frame":  {
+                                                            "id":  "D479E20C24C6F0CD3AFC375714E9BD01",
+                                                            "loaderId":  "B1FD0D0DCFEB4832FA68BF560F51D314",
+                                                            "url":  "file:///C:/Users/USER/Desktop/beishui-app/resources/app.asar/dist/index.html",
+                                                            "domainAndRegistry":  "",
+                                                            "securityOrigin":  "file://",
+                                                            "mimeType":  "text/html",
+                                                            "adFrameStatus":  {
+                                                                                  "adFrameType":  "none"
+                                                                              },
+                                                            "secureContextType":  "Secure",
+                                                            "crossOriginIsolatedContextType":  "NotIsolated",
+                                                            "gatedAPIFeatures":  [
+
+                                                                                 ]
+                                                        },
+                                              "type":  "Navigation"
+                                          }
+                           },
+                           {
+                               "method":  "Runtime.executionContextCreated",
+                               "params":  {
+                                              "context":  {
+                                                              "id":  15,
+                                                              "origin":  "file://",
+                                                              "name":  "",
+                                                              "uniqueId":  "-2175819806947489725.8846615609530061189",
+                                                              "auxData":  {
+                                                                              "isDefault":  true,
+                                                                              "type":  "default",
+                                                                              "frameId":  "D479E20C24C6F0CD3AFC375714E9BD01"
+                                                                          }
+                                                          }
+                                          }
+                           },
+                           {
+                               "method":  "Runtime.executionContextCreated",
+                               "params":  {
+                                              "context":  {
+                                                              "id":  16,
+                                                              "origin":  "file://",
+                                                              "name":  "Electron Isolated Context",
+                                                              "uniqueId":  "-7175338034697770054.-4674386300791702026",
+                                                              "auxData":  {
+                                                                              "isDefault":  false,
+                                                                              "type":  "isolated",
+                                                                              "frameId":  "D479E20C24C6F0CD3AFC375714E9BD01"
+                                                                          }
+                                                          }
+                                          }
+                           },
+                           {
+                               "method":  "Page.domContentEventFired",
+                               "params":  {
+                                              "timestamp":  136300.155751
+                                          }
+                           },
+                           {
+                               "method":  "Page.loadEventFired",
+                               "params":  {
+                                              "timestamp":  136300.156025
+                                          }
+                           },
+                           {
+                               "method":  "Page.frameStoppedLoading",
+                               "params":  {
+                                              "frameId":  "D479E20C24C6F0CD3AFC375714E9BD01"
+                                          }
+                           }
+                       ]
+}

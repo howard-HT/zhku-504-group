@@ -1,0 +1,60 @@
+
+> beishui-zhiqian@0.1.0 dist:win
+> npm run build && npm run build:electron && electron-builder --win nsis portable --x64
+
+
+> beishui-zhiqian@0.1.0 build
+> tsc --noEmit && vite build
+
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+vite v5.4.21 building for production...
+transforming...
+✓ 59 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.25 kB
+dist/assets/index-CiZ9h8Ek.css   47.86 kB │ gzip:  9.45 kB
+dist/assets/index-Cf1vd8ck.js   246.16 kB │ gzip: 82.79 kB
+✓ built in 411ms
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice
+
+> beishui-zhiqian@0.1.0 build:electron
+> tsc -p tsconfig.node.json
+
+  • electron-builder  version=25.1.8 os=27.0.0
+  • loaded configuration  file=/Users/USER/Documents/deepseek-harness/MilitaryHomework/electron-builder.yml
+  • author is missed in the package.json  appPackageFile=/Users/USER/Documents/deepseek-harness/MilitaryHomework/package.json
+  • executing @electron/rebuild  electronVersion=33.4.11 arch=x64 buildFromSource=false appDir=./
+  • installing native dependencies  arch=x64
+  • completed installing native dependencies
+  • packaging       platform=win32 arch=x64 electron=33.4.11 appOutDir=release/win-unpacked
+  ⨯ mkdir /Users/USER/Library/Caches/electron: operation not permitted
+github.com/develar/go-fs-util.EnsureDir
+	/Users/runner/go/pkg/mod/github.com/develar/go-fs-util@v0.0.0-20190620175131-69a2d4542206/fs.go:75
+github.com/develar/app-builder/pkg/electron.(*ElectronDownloader).Download
+	/Users/runner/work/app-builder/app-builder/pkg/electron/electronDownloader.go:182
+github.com/develar/app-builder/pkg/electron.downloadElectron.func1.1
+	/Users/runner/work/app-builder/app-builder/pkg/electron/electronDownloader.go:73
+github.com/develar/app-builder/pkg/util.MapAsyncConcurrency.func2
+	/Users/runner/work/app-builder/app-builder/pkg/util/async.go:68
+runtime.goexit
+	/Users/runner/hostedtoolcache/go/1.21.13/arm64/src/runtime/asm_arm64.s:1197  
+  ⨯ /Users/USER/Documents/deepseek-harness/MilitaryHomework/node_modules/app-builder-bin/mac/app-builder_arm64 process failed ERR_ELECTRON_BUILDER_CANNOT_EXECUTE
+Exit code:
+1  failedTask=build stackTrace=Error: /Users/USER/Documents/deepseek-harness/MilitaryHomework/node_modules/app-builder-bin/mac/app-builder_arm64 process failed ERR_ELECTRON_BUILDER_CANNOT_EXECUTE
+Exit code:
+1
+    at ChildProcess.<anonymous> (/Users/USER/Documents/deepseek-harness/MilitaryHomework/node_modules/builder-util/src/util.ts:255:14)
+    at ChildProcess.wrapper (node:events:639:12)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at Process.ChildProcess._handle.onexit (node:internal/child_process:334:5)
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.2
+npm notice To update run: npm install -g npm@12.2.2
+npm notice

@@ -1,0 +1,5 @@
+﻿PROC=背水之前 PID=9248 TITLE=背水之前 · 井陉之战
+WINDOW=背水之前 · 井陉之战 CLASS=Chrome_WidgetWin_1 RECT=72,1,2880,1800
+COUNT=2
+ControlType.Pane	Chrome Legacy Window	539600	True	85,59,2854,1730	
+ControlType.Pane			False	85,59,2854,1729	

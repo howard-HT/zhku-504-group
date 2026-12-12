@@ -1,0 +1,364 @@
+.db-cond-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 12px 28px;
+  padding: 18px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 95, 55, 0.45) transparent;
+}
+
+.db-cond-group {
+  border-bottom: 1px solid var(--rule-soft);
+  padding-bottom: 2px;
+  margin-bottom: 3px;
+}
+
+.db-cond-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 1px;
+}
+
+.db-cond-group-head h3 {
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.db-cond-group-head span {
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  font-size: 12px;
+}
+
+.db-cond-row {
+  display: grid;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 2px;
+  border-top: 1px dotted var(--rule-soft);
+  grid-template-columns: 18px 92px minmax(0, 1fr);
+  min-height: 31px;
+}
+
+.db-dot {
+  background: var(--ink-3);
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--seal-ink);
+}
+
+.db-cond-row.ok .db-dot {
+  background: var(--ink-2);
+}
+
+.db-cond-row.bad .db-dot {
+  background: var(--zhu);
+}
+
+.db-cond-row.warn .db-dot {
+  background: var(--warn);
+}
+
+.db-cond-row.info .db-dot {
+  background: transparent;
+  border: 1px solid var(--ink-3);
+}
+
+.db-cond-label {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.db-cond-value {
+  font-family: var(--font-num);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.db-cond-row.bad .db-cond-value {
+  color: var(--zhu);
+}
+
+.db-cond-row.warn .db-cond-value {
+  color: var(--warn);
+}
+
+.db-hint {
+  position: relative;
+  padding: 2px 2px 2px 11px;
+  color: var(--ink-2);
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.db-hint-mark {
+  position: absolute;
+  left: 1px;
+  background: var(--ink-3);
+  top: 4px;
+  width: 13px;
+  height: 13px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-num);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--seal-ink);
+}
+
+.db-hint.bad .db-hint-mark {
+  background: var(--zhu);
+}
+
+.db-hint.warn .db-hint-mark {
+  background: var(--warn);
+}
+
+.db-hint.ok .db-hint-mark {
+  background: var(--ink-2);
+}
+
+.db-hint.bad {
+  color: var(--zhu-deep);
+}
+
+.db-cond-legend {
+  margin-top: 5px;
+  padding: 4px 2px 2px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.db-cond-legend p {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.db-cond-legend b {
+  color: var(--ink-2);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-right: 3px;
+}
+
+.db-rule-order {
+  margin-top: 5px;
+  padding: 4px 2px 2px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.db-rule-title {
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+  font-weight: 600;
+  margin-bottom: 1px;
+  font-size: 12px;
+}
+
+.db-rule-order ol {
+  list-style: none;
+  counter-reset: rule;
+}
+
+.db-rule-order li {
+  counter-increment: rule;
+  position: relative;
+  padding: 1px 0 1px 15px;
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.db-rule-order li::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  font-family: var(--font-num);
+  font-size: 12px;
+  color: var(--zhu);
+}
+.db-cond-body:focus-visible {
+  outline-offset: -2px;
+}
+
+.db-cond-row.bad .db-dot::after {
+  content: '×';
+}
+
+.db-cond-row.warn .db-dot::after {
+  content: '!';
+}
+
+.db-cond-row.info .db-dot::after {
+  content: '?';
+  color: var(--ink-3);
+}
+
+.db-hint.bad .db-hint-mark::after {
+  content: '×';
+}
+
+.db-hint.warn .db-hint-mark::after {
+  content: '!';
+}
+
+.db-analysis {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  border-left: 1px solid var(--rule);
+  padding-left: 24px;
+}
+
+.db-hints {
+  margin-top: 0;
+  border-top: none;
+}
+
+.db-cond-group-head h3,
+.db-rule-title {
+  font-size: 16px;
+  margin-block: 4px 8px;
+}
+
+.db-log-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px;
+}
+
+.db-round {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface-card);
+  padding: 12px 16px;
+  border: 1px solid var(--rule);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.db-round span {
+  font: 13px var(--font-num);
+  color: var(--zhu);
+}
+
+.db-round:hover {
+  border-color: var(--zhu);
+}
+
+.db-round[aria-pressed='true'] {
+  color: var(--surface);
+  background: var(--ink-2);
+  border-left: 5px solid var(--zhu);
+}
+
+.db-round[aria-pressed='true'] span {
+  color: var(--seal-ink);
+}
+
+.db-replay {
+  border-top: 1px solid var(--rule);
+  padding: 18px 26px 26px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.db-replay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.db-replay-head h3 {
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.db-replay .db-btn {
+  margin-right: 8px;
+  padding: 6px 14px;
+}
+
+.db-replay .db-btn:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.db-decision {
+  font-size: 20px;
+  color: var(--zhu);
+  margin-block: 8px;
+}
+
+.db-resources {
+  margin-block: 18px;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.db-resources dd {
+  font: 17px var(--font-num);
+  color: var(--ink-2);
+}
+
+.db-resources small {
+  margin-left: 9px;
+  font-size: 13px;
+  color: var(--zhu);
+}
+
+.db-print-round {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .db-cond-body {
+    display: block;
+  }
+  .db-analysis {
+    padding: 0;
+    border: 0;
+  }
+  .db-log-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .db-resources {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .db-log-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .db-resources {
+    grid-template-columns: 1fr;
+  }
+}

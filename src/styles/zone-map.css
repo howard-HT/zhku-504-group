@@ -1,0 +1,169 @@
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.map-panel .panel-head {
+  flex: none;
+  height: 32px;
+}
+
+.map-panel svg {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #f1e7cd;
+}
+
+.map-panel .legend {
+  min-height: 30px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 3px 12px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.map-panel .fine {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+
+.map-tip {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.map-panel .map-unit-title {
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.map-panel .map-unit-detail {
+  font-size: 13px;
+  letter-spacing: 0;
+  fill: #453726;
+}
+
+.map-panel .map-glyph {
+  font-family: var(--font-quote);
+  fill: #ffefd1;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.map-route-label,
+.map-route-label text,
+.map-vermilion,
+.map-zone text {
+  paint-order: stroke;
+  stroke: #f6ecd5;
+  stroke-linejoin: round;
+  stroke-width: 3.5px;
+  font-size: 14px;
+  fill: #493923;
+}
+
+.map-panel .map-vermilion {
+  fill: #972f20;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.map-zone {
+  outline: none;
+  cursor: help;
+}
+
+.map-zone text {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--font-title);
+  letter-spacing: 0.05em;
+}
+
+.map-zone rect {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+  transition: fill 150ms, stroke 150ms;
+}
+
+.map-zone.is-active rect,
+.map-zone:focus-visible rect {
+  fill: rgba(216, 150, 47, 0.085);
+  stroke: #9f6530;
+}
+
+.map-zone.is-active text,
+.map-zone:focus-visible text {
+  fill: var(--zhu);
+}
+
+.map-piece {
+  transition: transform 480ms ease-in-out, opacity 250ms;
+}
+
+.map-panel [data-testid="depth-indicator"] {
+  transition: cy 380ms;
+}
+
+.map-cloud {
+  animation: map-cloud-drift 22s ease-in-out infinite alternate;
+}
+
+.map-current {
+  stroke-dasharray: 20 8 6 8;
+  animation: map-travel 9s linear infinite;
+}
+
+.map-trail {
+  animation: map-travel 2s linear infinite;
+}
+
+.map-reveal {
+  animation: map-ink 400ms ease-out;
+}
+
+@keyframes map-cloud-drift {
+  from { transform: translateX(-27px); }
+  to { transform: translateX(27px); }
+}
+
+@keyframes map-travel {
+  to { stroke-dashoffset: -84; }
+}
+
+@keyframes map-ink {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1439.98px), (max-height: 830px) {
+  .map-panel svg {
+    flex: none;
+    height: auto;
+    aspect-ratio: 918 / 364;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-panel svg * {
+    transition: none;
+    animation: none;
+  }
+}
+
+html[data-motion="off"] .map-panel svg * {
+  transition: none;
+  animation: none;
+}

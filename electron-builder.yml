@@ -1,0 +1,47 @@
+appId: com.beishui.zhiqian
+productName: 背水之前
+
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+
+asar: true
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  oneClick: false
+  perMachine: false
+  unicode: true
+  deleteAppDataOnUninstall: false
+  uninstallDisplayName: 背水之前
+  allowToChangeInstallationDirectory: true
+  artifactName: ${name}-${version}-win-${arch}-setup.${ext}
+
+portable:
+  artifactName: ${name}-${version}-win-${arch}-portable.${ext}
+
+mac:
+  icon: build/icon.png
+  category: public.app-category.strategy-games
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: zip
+      arch:
+        - arm64

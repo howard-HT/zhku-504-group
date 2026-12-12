@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+dist/
+dist-electron/
+release/
+.chrome-*/
+coverage/
+*.log
+.DS_Store
+
+.build-cache/
+.electron-cache/

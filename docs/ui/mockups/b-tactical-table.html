@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>背水之前 · 方向 B 现代战术桌</title>
+<style>
+  :root{
+    --bg:#060c0f;
+    --panel:#0b1418;
+    --panel-2:#0f1c21;
+    --line:#1c3a41;
+    --line-2:#2b5962;
+    --cyan:#5fd4da;
+    --cyan-dim:#2c8b91;
+    --amber:#e9b45a;
+    --red:#ff6a58;
+    --red-dim:#a83f33;
+    --text:#e9f3f4;
+    --dim:#8ba4ab;
+    --dim2:#5e767d;
+    --mono:"SF Mono","JetBrains Mono","Menlo","Consolas",monospace;
+    --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{
+    min-width:1440px;min-height:900px;
+    display:flex;justify-content:center;
+    font-family:var(--sans);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    position:relative;
+    width:1440px;height:900px;
+    padding:18px 22px;
+    display:flex;flex-direction:column;gap:12px;
+    overflow:hidden;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(1000px 520px at 16% -6%, rgba(95,212,218,.10), rgba(95,212,218,0) 62%),
+      radial-gradient(760px 420px at 96% 104%, rgba(233,180,90,.055), rgba(233,180,90,0) 60%),
+      linear-gradient(rgba(95,212,218,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(95,212,218,.045) 1px, transparent 1px);
+    background-size:auto, auto, 36px 36px, 36px 36px;
+  }
+  .scan{
+    position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, rgba(255,255,255,0) 1px 3px);
+  }
+
+  /* ---------- header ---------- */
+  .hud{
+    position:relative;flex:none;height:78px;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
+    padding:0 16px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(15,28,33,.92), rgba(8,15,18,.86));
+  }
+  .hud::before,.hud::after{
+    content:"";position:absolute;width:14px;height:14px;
+    border-color:var(--cyan);border-style:solid;
+  }
+  .hud::before{left:-1px;top:-1px;border-width:2px 0 0 2px}
+  .hud::after{right:-1px;bottom:-1px;border-width:0 2px 2px 0}
+  .brand h1{font-size:29px;font-weight:600;letter-spacing:.16em;line-height:1}
+  .brand .en{
+    margin-top:7px;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--dim2);
+    display:flex;gap:10px;align-items:center;
+  }
+  .brand .en i{display:inline-block;width:26px;height:1px;background:var(--line-2)}
+  .turnbox{display:flex;align-items:center;gap:18px}
+  .segs{display:flex;gap:2px}
+  .segs span{
+    width:34px;height:26px;display:grid;place-items:center;
+    font-size:12px;letter-spacing:.08em;color:var(--dim2);
+    border:1px solid var(--line);
+  }
+  .segs span.on{
+    color:#08110f;background:var(--amber);border-color:var(--amber);font-weight:700;
+    box-shadow:0 0 14px rgba(233,180,90,.35);
+  }
+  .clock{display:flex;align-items:baseline;gap:6px}
+  .clock .n{
+    font-family:var(--mono);font-size:30px;line-height:1;font-weight:600;
+    color:var(--text);letter-spacing:.02em;font-variant-numeric:tabular-nums;
+  }
+  .clock .of{font-family:var(--mono);font-size:12px;color:var(--dim2);letter-spacing:.1em}
+  .pbar{display:flex;gap:3px;margin-top:5px}
+  .pbar i{display:block;width:13px;height:5px;background:#16282d}
+  .pbar i.done{background:var(--cyan-dim)}
+  .pbar i.cur{background:var(--amber);box-shadow:0 0 8px rgba(233,180,90,.6)}
+  .segcap{
+    display:flex;gap:11px;margin-top:6px;
+    font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--dim2);
+  }
+  .segcap b{color:var(--amber);font-weight:600}
+  .status{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .status-row{display:flex;align-items:center;gap:6px}
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;
+    height:22px;padding:0 8px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+    color:var(--dim);border:1px solid var(--line);background:rgba(95,212,218,.035);
+  }
+  .tag.amber{color:var(--amber);border-color:rgba(233,180,90,.35);background:rgba(233,180,90,.07)}
+  .tag.red{color:var(--red);border-color:rgba(255,106,88,.32);background:rgba(255,106,88,.06)}
+  .tag .dot{width:5px;height:5px;background:var(--cyan);border-radius:50%;box-shadow:0 0 6px var(--cyan)}
+  .tag.red .dot{background:var(--red);box-shadow:0 0 6px var(--red)}
+
+  /* ---------- layout ---------- */
+  .main{
+    flex:1;min-height:0;
+    display:grid;grid-template-columns:290px 706px 372px;gap:14px;
+  }
+  .col{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .panel{
+    position:relative;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(15,28,33,.9), rgba(8,15,18,.9));
+    display:flex;flex-direction:column;min-height:0;
+  }
+  .panel::before{
+    content:"";position:absolute;left:-1px;top:-1px;width:11px;height:11px;
+    border-left:2px solid var(--cyan);border-top:2px solid var(--cyan);
+  }
+  .panel::after{
+    content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;
+    border-right:2px solid var(--line-2);border-bottom:2px solid var(--line-2);
+  }
+  .p-head{
+    flex:none;height:36px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 12px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(95,212,218,.05), rgba(95,212,218,0));
+  }
+  .p-head h2{font-size:12.5px;font-weight:600;letter-spacing:.18em;color:var(--text)}
+  .p-head h2 em{font-style:normal;color:var(--cyan);font-family:var(--mono);font-size:9px;letter-spacing:.16em;margin-left:8px}
+  .p-head .meta{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dim2)}
+
+  /* ---------- feed ---------- */
+  .feed{flex:none;height:452px}
+  .feed-list{flex:1;padding:12px 12px 8px 14px;display:flex;flex-direction:column;gap:0;overflow:hidden}
+  .feed-item{position:relative;padding:0 0 13px 20px;border-left:1px solid var(--line)}
+  .feed-item:last-child{border-left-color:transparent;padding-bottom:0}
+  .feed-item::before{
+    content:"";position:absolute;left:-3.5px;top:4px;width:6px;height:6px;
+    background:var(--panel);border:1px solid var(--line-2);border-radius:50%;
+  }
+  .feed-item.now::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 8px rgba(233,180,90,.7)}
+  .f-top{display:flex;align-items:baseline;gap:7px}
+  .f-turn{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--cyan)}
+  .f-top h3{font-size:13px;font-weight:600;letter-spacing:.1em}
+  .f-top .f-tag{
+    margin-left:auto;font-family:var(--mono);font-size:8px;letter-spacing:.1em;
+    color:var(--dim2);border:1px solid var(--line);padding:1px 4px;
+  }
+  .feed-item p{margin-top:3px;font-size:11.5px;line-height:1.5;color:var(--dim)}
+  .feed-item.now p{color:var(--text)}
+  .feed-note{
+    flex:none;margin:0 12px 10px;padding:8px 9px;
+    border:1px dashed rgba(233,180,90,.3);background:rgba(233,180,90,.04);
+    font-size:10.5px;line-height:1.5;color:var(--amber);
+  }
+
+  /* ---------- locked ---------- */
+  .locked{flex:none;height:190px}
+  .lock-list{flex:1;padding:9px 12px;display:flex;flex-direction:column;justify-content:space-around}
+  .lock-row{
+    display:flex;align-items:center;gap:8px;
+    height:38px;padding:0 9px;
+    border:1px dashed rgba(139,164,171,.28);
+    background:repeating-linear-gradient(135deg, rgba(139,164,171,.06) 0 1px, rgba(139,164,171,0) 1px 7px);
+    opacity:.78;
+  }
+  .lock-icon{
+    flex:none;width:14px;height:14px;position:relative;border:1px solid var(--dim2);
+  }
+  .lock-icon::before{
+    content:"";position:absolute;left:2px;right:2px;top:2px;height:5px;
+    border:1px solid var(--dim2);border-bottom:0;
+  }
+  .lock-row .lname{font-size:11.5px;color:var(--dim);text-decoration:line-through;letter-spacing:.06em}
+  .lock-row .lreason{
+    margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--red);
+    border:1px solid rgba(255,106,88,.3);padding:1px 5px;letter-spacing:.06em;white-space:nowrap;
+  }
+
+  /* ---------- sortie ---------- */
+  .sortie{flex:none;height:112px}
+  .sortie-body{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 12px}
+  .s-row{display:grid;grid-template-columns:52px 1fr 34px;align-items:center;gap:7px;opacity:.55}
+  .s-row.on{opacity:1}
+  .s-row .s-name{font-size:11px;letter-spacing:.1em}
+  .s-row .s-dots{display:flex;gap:3px;align-items:center}
+  .s-row .s-dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--dim2);display:block}
+  .s-row .s-dots i.f{background:var(--red);border-color:var(--red)}
+  .s-row.on .s-dots i.f{box-shadow:0 0 5px rgba(255,106,88,.5)}
+  .s-row .s-num{font-family:var(--mono);font-size:11px;color:var(--dim);text-align:right}
+  .s-row.on .s-name{color:var(--amber)}
+  .s-row.on .s-num{color:var(--amber)}
+  .s-hint{font-family:var(--mono);font-size:8px;color:var(--dim2);letter-spacing:.1em;text-align:right;padding:0 12px 6px}
+
+  /* ---------- map ---------- */
+  .map{flex:none;height:548px}
+  .map svg{display:block;width:100%;height:510px}
+  .zone{fill:rgba(95,212,218,.022);stroke:rgba(95,212,218,.3);stroke-width:1}
+  .zone-name{font-size:15px;font-weight:600;letter-spacing:.14em;fill:var(--text)}
+  .zone-code{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;fill:var(--dim2)}
+  .zone-cn{font-size:9.5px;letter-spacing:.1em;fill:var(--dim)}
+  .u-name{font-size:11px;letter-spacing:.1em;fill:var(--text)}
+  .u-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;fill:var(--dim)}
+  .lbl{font-family:var(--mono);font-size:8px;letter-spacing:.1em;fill:var(--dim2)}
+  .lbl.red{fill:var(--red)}
+  .lbl.cyan{fill:var(--cyan)}
+  .grid{stroke:rgba(95,212,218,.075);stroke-width:.6}
+  .han-fill{fill:rgba(233,180,90,.14);stroke:#e9b45a;stroke-width:1.2}
+  .zhao-stroke{fill:rgba(255,106,88,.05);stroke:#ff6a58;stroke-width:1.2}
+  .water{stroke:rgba(95,212,218,.55);stroke-width:1;fill:none}
+  .wall{stroke:#ff6a58;stroke-width:2;fill:none;opacity:.65}
+  .cap{font-family:var(--mono);font-size:9px;letter-spacing:.14em;fill:var(--dim2)}
+
+  /* ---------- resources ---------- */
+  .res-panel{flex:none;height:216px}
+  .res-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 10px 8px}
+  .res{
+    min-width:0;padding:8px 9px 7px;
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(95,212,218,.04), rgba(95,212,218,0));
+    display:flex;flex-direction:column;
+  }
+  .res .rk{display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+  .res .rk .cn{font-size:13px;letter-spacing:.14em;font-weight:600}
+  .res .rk .en{font-family:var(--mono);font-size:7.5px;letter-spacing:.1em;color:var(--dim2)}
+  .res .rv{
+    margin-top:4px;font-family:var(--mono);font-size:27px;line-height:1;
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  }
+  .res .rv small{font-size:10px;color:var(--dim2);margin-left:2px;letter-spacing:.05em}
+  .res .rbar{margin-top:9px;height:6px;background:#122227;position:relative;overflow:hidden}
+  .res .rbar i{position:absolute;left:0;top:0;bottom:0;background:var(--cyan)}
+  .res .rbar b{position:absolute;top:-2px;bottom:-2px;width:1px;background:rgba(233,180,90,.55)}
+  .res .rnote{margin-top:auto;padding-top:6px;font-size:8.5px;color:var(--dim2);letter-spacing:.02em;line-height:1.3}
+  .res.amber .rv{color:var(--amber)} .res.amber .rbar i{background:var(--amber)}
+  .res.red .rv{color:var(--red)} .res.red .rbar i{background:var(--red)}
+  .res.white .rv{color:var(--text)} .res.white .rbar i{background:var(--text)}
+  .res .ticks{display:flex;gap:2px;margin-top:9px;height:6px}
+  .res .ticks span{flex:1;background:#122227;border:1px solid rgba(95,212,218,.16)}
+  .res .ticks span.on{background:var(--red);border-color:var(--red)}
+  .res.white .ticks span.on{background:var(--text);border-color:var(--text)}
+
+  /* ---------- actions ---------- */
+  .actions{flex:none;height:522px}
+  .opt-list{flex:1;display:flex;flex-direction:column;gap:8px;padding:9px 10px 0;min-height:0}
+  .opt{
+    flex:1;min-height:0;position:relative;
+    padding:10px 10px 7px 12px;
+    border:1px solid var(--line);
+    border-left:2px solid var(--cyan);
+    background:linear-gradient(90deg, rgba(95,212,218,.05), rgba(95,212,218,0) 55%);
+    display:flex;flex-direction:column;justify-content:flex-start;
+  }
+  .opt-meta{
+    margin-top:auto;padding-top:5px;
+    border-top:1px dashed rgba(28,58,65,.95);
+    font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--dim2);
+  }
+  .opt-meta b{color:var(--cyan);font-weight:500}
+  .opt.a .opt-meta b{color:var(--amber)}
+  .opt.c .opt-meta b{color:var(--red)}
+  .opt.a{border-left-color:var(--amber);background:linear-gradient(90deg, rgba(233,180,90,.07), rgba(233,180,90,0) 55%)}
+  .opt.c{border-left-color:var(--red);background:linear-gradient(90deg, rgba(255,106,88,.06), rgba(255,106,88,0) 55%)}
+  .opt-top{display:flex;align-items:center;gap:8px}
+  .opt-code{
+    flex:none;width:19px;height:19px;display:grid;place-items:center;
+    font-family:var(--mono);font-size:10px;
+    border:1px solid var(--line-2);color:var(--cyan);
+  }
+  .opt.a .opt-code{color:var(--amber);border-color:rgba(233,180,90,.45)}
+  .opt.c .opt-code{color:var(--red);border-color:rgba(255,106,88,.45)}
+  .opt-top h3{font-size:18px;font-weight:600;letter-spacing:.08em;flex:1;white-space:nowrap}
+  .chip{
+    font-family:var(--mono);font-size:9px;letter-spacing:.05em;
+    padding:2px 6px;border:1px solid rgba(255,106,88,.35);color:var(--red);white-space:nowrap;
+  }
+  .chip.amber{border-color:rgba(233,180,90,.4);color:var(--amber)}
+  .opt-body{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+  .orow{display:flex;gap:7px;align-items:flex-start}
+  .orow .lab{
+    flex:none;width:24px;margin-top:1px;
+    font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--cyan-dim);
+  }
+  .orow .lab.r{color:var(--red-dim)}
+  .orow p{font-size:11px;line-height:1.42;color:var(--dim)}
+  .orow p b{color:var(--text);font-weight:600}
+  .orow.r p b{color:var(--red)}
+  .opt-foot{
+    flex:none;height:34px;margin:8px 10px 9px;
+    display:flex;align-items:center;gap:8px;
+    border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--dim2);
+  }
+  .opt-foot .key{border:1px solid var(--line-2);padding:1px 5px;color:var(--cyan)}
+
+  /* ---------- quote ---------- */
+  .quote{flex:none;height:242px;padding:0}
+  .q-body{flex:1;padding:12px 14px 10px;display:flex;flex-direction:column;min-height:0}
+  .q-body blockquote{
+    margin-top:8px;
+    font-size:23px;line-height:1.42;letter-spacing:.16em;font-weight:500;
+    color:var(--text);
+  }
+  .q-body blockquote span{color:var(--amber)}
+  .q-note{margin-top:7px;font-size:10.5px;line-height:1.5;color:var(--dim)}
+  .q-fine{
+    margin-top:auto;padding-top:6px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:8px;line-height:1.5;letter-spacing:.06em;color:var(--dim2);
+  }
+  .q-src{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--dim2)}
+  .q-src i{display:block;width:22px;height:1px;background:var(--line-2)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="scan" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="brand">
+      <h1>背水之前</h1>
+      <div class="en"><i></i>JINGXING PASS<i></i>汉三年十月 · 井陉口</div>
+    </div>
+
+    <div class="turnbox">
+      <div>
+        <div class="segs"><span>算</span><span>势</span><span class="on">界</span><span>归</span></div>
+        <div class="segcap"><span>1–4</span><span>5–8</span><b>9–11</b><span>12</span></div>
+      </div>
+      <div>
+        <div class="clock"><span class="n">09</span><span class="of">/ 12</span></div>
+        <div class="pbar" aria-label="回合进度 9/12">
+          <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i>
+          <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i>
+          <i class="cur"></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="status-row">
+        <span class="tag red"><span class="dot"></span>空壁 FULL</span>
+        <span class="tag amber">阵线 整</span>
+      </div>
+      <div class="status-row">
+        <span class="tag">情报 2/2</span>
+        <span class="tag"><span class="dot"></span>R9 · 夺营决策</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+    <!-- ================= 左栏 ================= -->
+    <div class="col">
+      <section class="panel feed">
+        <div class="p-head"><h2>战报 <em>FEED</em></h2><span class="meta">R6–R8 / LOG</span></div>
+        <div class="feed-list">
+          <article class="feed-item">
+            <div class="f-top"><span class="f-turn">R06</span><h3>空壁</h3><span class="f-tag">FULL</span></div>
+            <p>赵军开壁，六点全出。营中只剩一盾，门没有关。</p>
+          </article>
+          <article class="feed-item">
+            <div class="f-top"><span class="f-turn">R07</span><h3>佯败</h3><span class="f-tag">LINE HELD</span></div>
+            <p>弃鼓旗，退向水线。阵线未断，赵军逐利至临水。</p>
+          </article>
+          <article class="feed-item">
+            <div class="f-top"><span class="f-turn">R08</span><h3>山后待机</h3><span class="f-tag">COMMITTED</span></div>
+            <p>两千骑受命未动。等赵军全部离营——斥候回报，营门未闭。</p>
+          </article>
+          <article class="feed-item now">
+            <div class="f-top"><span class="f-turn">R09</span><h3>夺营节点</h3><span class="f-tag">NOW</span></div>
+            <p>赵壁空了，旗台还立着。两千人进营，先打哪个点？</p>
+          </article>
+        </div>
+        <div class="feed-note">深度 2 · 临水：回援最远，窗口成立。深度与阵线共同决定回援是否来得及。</div>
+      </section>
+
+      <section class="panel locked">
+        <div class="p-head"><h2>不可用命令 <em>LOCKED</em></h2><span class="meta">REASON</span></div>
+        <div class="lock-list">
+          <div class="lock-row">
+            <span class="lock-icon" aria-hidden="true"></span>
+            <span class="lname">全部换旗</span>
+            <span class="lreason">未夺营</span>
+          </div>
+          <div class="lock-row">
+            <span class="lock-icon" aria-hidden="true"></span>
+            <span class="lname">后撤 / 退出战场</span>
+            <span class="lreason">无退路</span>
+          </div>
+          <div class="lock-row">
+            <span class="lock-icon" aria-hidden="true"></span>
+            <span class="lname">轻骑出击</span>
+            <span class="lreason">未受命</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel sortie">
+        <div class="p-head"><h2>空壁三档 <em>SORTIE</em></h2><span class="meta">营内点数</span></div>
+        <div class="sortie-body">
+          <div class="s-row on">
+            <span class="s-name">空壁</span>
+            <span class="s-dots"><i class="f"></i></span>
+            <span class="s-num">1</span>
+          </div>
+          <div class="s-row">
+            <span class="s-name">半空</span>
+            <span class="s-dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>
+            <span class="s-num">4</span>
+          </div>
+          <div class="s-row">
+            <span class="s-name">坚守</span>
+            <span class="s-dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>
+            <span class="s-num">9</span>
+          </div>
+        </div>
+        <div class="s-hint">NOT BY COLOR ALONE</div>
+      </section>
+    </div>
+
+    <!-- ================= 中栏 ================= -->
+    <div class="col">
+      <section class="panel map">
+        <div class="p-head"><h2>井陉口 · 五区 <em>FIG.01</em></h2><span class="meta">5 ZONES / 4 UNITS / R9</span></div>
+
+        <svg viewBox="0 0 704 510" role="img" aria-label="战术桌地图：道外、井陉道、背水岸、山后、赵营旗台">
+          <defs>
+            <marker id="b-cyan" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L9 5 L0 10 z" fill="#5fd4da"/>
+            </marker>
+            <marker id="b-red" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L9 5 L0 10 z" fill="#ff6a58"/>
+            </marker>
+            <marker id="b-dim" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L9 5 L0 10 z" fill="#5e767d"/>
+            </marker>
+          </defs>
+
+          <!-- 网格 -->
+          <g aria-hidden="true">
+            <path class="grid" d="M0 30 H704 M0 60 H704 M0 90 H704 M0 120 H704 M0 150 H704 M0 180 H704 M0 210 H704 M0 240 H704 M0 270 H704 M0 300 H704 M0 330 H704 M0 360 H704 M0 390 H704 M0 420 H704 M0 450 H704 M0 480 H704"/>
+            <path class="grid" d="M30 0 V510 M60 0 V510 M90 0 V510 M120 0 V510 M150 0 V510 M180 0 V510 M210 0 V510 M240 0 V510 M270 0 V510 M300 0 V510 M330 0 V510 M360 0 V510 M390 0 V510 M420 0 V510 M450 0 V510 M480 0 V510 M510 0 V510 M540 0 V510 M570 0 V510 M600 0 V510 M630 0 V510 M660 0 V510 M690 0 V510"/>
+          </g>
+
+          <!-- 粮道 -->
+          <g>
+            <path d="M18 56 H2" stroke="#5e767d" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#b-dim)"/>
+          </g>
+
+          <!-- Z0 -->
+          <g>
+            <rect class="zone" x="18" y="12" width="216" height="76"/>
+            <text class="zone-code" x="26" y="24">Z0 / APPROACH</text>
+            <text class="zone-name" x="26" y="50">道外 / 汉营</text>
+            <text class="zone-cn" x="26" y="68">营帐 · 灶 · 道口土垒</text>
+            <text class="u-sub" x="26" y="80">未列阵</text>
+          </g>
+          <!-- e1 -->
+          <path d="M126 90 V108" stroke="#5fd4da" stroke-width="1.1" marker-end="url(#b-cyan)"/>
+          <text class="lbl" x="134" y="103">e1 道口</text>
+
+          <!-- Z1 -->
+          <g>
+            <rect class="zone" x="18" y="112" width="216" height="56"/>
+            <text class="zone-code" x="26" y="124">Z1 / PASS</text>
+            <text class="zone-name" x="26" y="146">井陉道</text>
+            <text class="zone-cn" x="92" y="146">车不得方轨 · 一列</text>
+          </g>
+          <!-- e4 -->
+          <path d="M236 140 H412" stroke="#5e767d" stroke-width="1" stroke-dasharray="5 4" marker-end="url(#b-dim)"/>
+          <text class="lbl" x="286" y="132">e4 间道 / CAVALRY ONLY</text>
+
+          <!-- Z3 -->
+          <g>
+            <rect class="zone" x="418" y="112" width="268" height="80"/>
+            <text class="zone-code" x="426" y="124">Z3 / HILLS</text>
+            <text class="zone-name" x="426" y="150">山后</text>
+            <text class="zone-cn" x="474" y="150">萆山 · 赵军不可见</text>
+            <!-- 轻骑 -->
+            <rect x="426" y="158" width="44" height="24" fill="none" stroke="#e9b45a" stroke-width="1" stroke-dasharray="4 3" transform="rotate(-8 448 170)"/>
+            <text x="438" y="176" font-size="14" fill="#e9b45a">骑</text>
+            <g fill="#e9b45a">
+              <circle cx="482" cy="166" r="2.3"/><circle cx="490" cy="166" r="2.3"/><circle cx="498" cy="166" r="2.3"/>
+            </g>
+            <text class="u-name" x="506" y="160">汉军轻骑</text>
+            <text class="u-sub" x="506" y="174">3/3 · HIDDEN · COMMITTED</text>
+          </g>
+
+          <!-- e2 -->
+          <path d="M126 170 V196" stroke="#5fd4da" stroke-width="1.1" marker-end="url(#b-cyan)"/>
+          <text class="lbl" x="134" y="190">e2 出道口</text>
+
+          <!-- Z2 -->
+          <g>
+            <rect class="zone" x="18" y="198" width="252" height="108"/>
+            <text class="zone-code" x="26" y="210">Z2 / BANK</text>
+            <text class="zone-name" x="26" y="234">背水岸</text>
+            <text class="zone-cn" x="90" y="234">正面接战区</text>
+
+            <!-- 汉军主力 -->
+            <g>
+              <path d="M48 244 v42" stroke="#e9b45a" stroke-width="2"/>
+              <rect class="han-fill" x="51" y="246" width="52" height="40"/>
+              <text x="61" y="266" font-size="16" fill="#e9b45a">汉</text>
+              <text x="61" y="279" font-size="8" fill="#e9b45a" letter-spacing="1">主力</text>
+              <g fill="#e9b45a">
+                <circle cx="86" cy="254" r="2.2"/><circle cx="93" cy="254" r="2.2"/><circle cx="100" cy="254" r="2.2"/>
+              </g>
+              <text class="u-name" x="112" y="252">汉军主力</text>
+              <text class="u-sub" x="112" y="266">3/3 · 背水</text>
+              <text class="u-sub" x="112" y="278">ENGAGED</text>
+            </g>
+
+            <!-- 赵军主力 -->
+            <g>
+              <rect class="zhao-stroke" x="172" y="238" width="88" height="44"/>
+              <text x="180" y="257" font-size="11" fill="#ff6a58">赵军</text>
+              <text x="180" y="270" font-size="8" fill="#ff6a58" letter-spacing="1">主力</text>
+              <g fill="#ff6a58">
+                <circle cx="206" cy="248" r="2.1"/><circle cx="214" cy="248" r="2.1"/><circle cx="222" cy="248" r="2.1"/>
+                <circle cx="206" cy="258" r="2.1"/>
+              </g>
+              <g fill="none" stroke="#a83f33" stroke-width="1">
+                <circle cx="214" cy="258" r="2.1"/><circle cx="222" cy="258" r="2.1"/>
+              </g>
+              <text class="u-sub" x="172" y="294">4/6 · 深 2</text>
+            </g>
+
+            <!-- 水线 -->
+            <path class="water" d="M22 302 H262"/>
+            <path class="water" d="M22 306 H262" opacity=".4"/>
+            <text class="lbl cyan" x="22" y="294">WATER / NO RETREAT</text>
+          </g>
+
+          <!-- 离营深度尺 -->
+          <g>
+            <text class="lbl" x="284" y="222">DEPTH</text>
+            <path d="M284 228 V288" stroke="#1c3a41" stroke-width="1"/>
+            <path d="M280 236 h8 M280 258 h8 M280 280 h8" stroke="#5e767d" stroke-width="1.2"/>
+            <circle cx="284" cy="280" r="3.2" fill="#ff6a58"/>
+            <text class="u-sub" x="296" y="239">0 近壁</text>
+            <text class="u-sub" x="296" y="261">1 中段</text>
+            <text class="u-sub" x="296" y="283" fill="#ff6a58">2 临水</text>
+          </g>
+
+          <!-- e3 出营 / 回援 -->
+          <g>
+            <path d="M150 338 V314" stroke="#ff6a58" stroke-width="2" marker-end="url(#b-red)" opacity=".75"/>
+            <text class="lbl red" x="86" y="320">SORTIE R6</text>
+            <path d="M232 306 V336" stroke="#ff6a58" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#b-red)"/>
+            <text class="lbl red" x="240" y="320">回援</text>
+          </g>
+
+          <!-- e5 隐蔽路径 -->
+          <g>
+            <path d="M540 192 V334" stroke="#5fd4da" stroke-width="1.1" stroke-dasharray="5 5" marker-end="url(#b-cyan)"/>
+            <text class="lbl cyan" x="548" y="248">COVERT PATH e5</text>
+            <text class="lbl" x="548" y="260">仅汉军可见 / 唯一入营路径</text>
+          </g>
+
+          <!-- Z4 -->
+          <g>
+            <rect class="zone" x="18" y="340" width="668" height="160"/>
+            <text class="zone-code" x="26" y="352">Z4 / CAMP · FLAGTOWER</text>
+            <text class="zone-name" x="26" y="380">赵营 / 旗台</text>
+            <text class="zone-cn" x="150" y="380">壁 · 营门 · 望楼 · 旗台（抽象节点）</text>
+
+            <!-- 壁与营门 -->
+            <path class="wall" d="M18 396 H70 M110 396 H300"/>
+            <path d="M70 386 V414 M110 386 V414 M66 386 H114" stroke="#ff6a58" stroke-width="2" fill="none"/>
+            <text class="u-name" x="58" y="434">营门 · 开</text>
+
+            <!-- 守军 3→1 -->
+            <g>
+              <path d="M146 402 h13 v11 q0 8 -6.5 11 q-6.5 -3 -6.5 -11 z" fill="#ff6a58"/>
+              <path d="M164 402 h13 v11 q0 8 -6.5 11 q-6.5 -3 -6.5 -11 z" fill="none" stroke="#a83f33" stroke-width="1" stroke-dasharray="3 2"/>
+              <path d="M182 402 h13 v11 q0 8 -6.5 11 q-6.5 -3 -6.5 -11 z" fill="none" stroke="#a83f33" stroke-width="1" stroke-dasharray="3 2"/>
+              <text class="u-name" x="140" y="434">守军 1/3</text>
+              <text class="u-sub" x="140" y="446">营内合计 1</text>
+            </g>
+
+            <!-- 空壁章 -->
+            <g>
+              <rect x="238" y="398" width="66" height="26" fill="rgba(255,106,88,.08)" stroke="#ff6a58" stroke-width="1"/>
+              <text x="271" y="416" text-anchor="middle" font-size="13" fill="#ff6a58" letter-spacing="3">空壁</text>
+              <text class="u-sub" x="238" y="438">SORTIE = FULL</text>
+            </g>
+
+            <!-- 望楼 -->
+            <g>
+              <path d="M382 392 h34 M386 392 l4 22 M412 392 l-4 22 M390 404 h18 M400 392 v22" stroke="#8ba4ab" stroke-width="1.2" fill="none"/>
+              <path d="M384 392 L399 381 L414 392 Z" fill="none" stroke="#e9b45a" stroke-width="1.3"/>
+              <text class="u-name" x="376" y="434">望楼</text>
+            </g>
+
+            <!-- 旗台 -->
+            <g>
+              <rect x="584" y="428" width="62" height="6" fill="#ff6a58"/>
+              <path d="M616 428 V378" stroke="#ff6a58" stroke-width="1.8"/>
+              <rect x="618" y="380" width="34" height="21" fill="#ff6a58"/>
+              <text x="630" y="395" font-size="12" fill="#0b1418">赵</text>
+              <text class="u-name" x="572" y="452">旗台 · 赵旗</text>
+              <text class="u-sub" x="572" y="464">FLAG: NONE → 未换</text>
+            </g>
+
+            <text class="lbl red" x="320" y="478">CAMPAIGN STATE // 未夺营 · 未换旗 · 回援计时待启</text>
+            <text class="cap" x="26" y="478">● 汉档　◈ 赵档　▣ 守军　┄ 隐蔽 / 威胁</text>
+          </g>
+        </svg>
+      </section>
+
+      <section class="panel res-panel">
+        <div class="p-head"><h2>军需 <em>RESOURCES</em></h2><span class="meta">R9 DECISION SNAPSHOT</span></div>
+        <div class="res-grid">
+          <article class="res amber">
+            <div class="rk"><span class="cn">粮</span><span class="en">SUPPLY</span></div>
+            <div class="rv">25</div>
+            <div class="rbar"><i style="width:25%"></i><b style="left:20%"></b></div>
+            <div class="rnote">缺粮线 20 / 100<br>维护每回合 −2</div>
+          </article>
+          <article class="res">
+            <div class="rk"><span class="cn">气</span><span class="en">MORALE</span></div>
+            <div class="rv">47</div>
+            <div class="rbar"><i style="width:47%"></i><b style="left:15%"></b></div>
+            <div class="rnote">溃散线 15 / 100<br>接战 −6 已计</div>
+          </article>
+          <article class="res white">
+            <div class="rk"><span class="cn">情报</span><span class="en">INTEL</span></div>
+            <div class="rv">2<small>/2</small></div>
+            <div class="ticks"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+            <div class="rnote">确认 · 双源<br>斥候 + 截获</div>
+          </article>
+          <article class="res red">
+            <div class="rk"><span class="cn">轻敌</span><span class="en">CONFIDENCE</span></div>
+            <div class="rv">68</div>
+            <div class="rbar"><i style="width:68%"></i></div>
+            <div class="rnote">第 6 回合已冻结<br>空壁由 gateScore 判</div>
+          </article>
+          <article class="res red">
+            <div class="rk"><span class="cn">深</span><span class="en">DEPTH</span></div>
+            <div class="rv">2<small>/2</small></div>
+            <div class="ticks"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+            <div class="rnote">临水 · 回援最远<br>窗口成立</div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= 右栏 ================= -->
+    <div class="col">
+      <section class="panel actions">
+        <div class="p-head"><h2>R9 · 夺营 <em>CAPTURE NODE</em></h2><span class="meta">3 OPTIONS / 1 PICK</span></div>
+
+        <div class="opt-list">
+          <article class="opt a">
+            <div class="opt-top">
+              <span class="opt-code">A</span>
+              <h3>直取旗台</h3>
+              <span class="chip">粮 −3</span>
+            </div>
+            <div class="opt-body">
+              <div class="orow"><span class="lab">收益</span><p>旗台一夺，赵军后队先乱；赵军 <b>−1 档</b></p></div>
+              <div class="orow r"><span class="lab r">风险</span><p>台据高，守军虽少能拖；回援一到，<b>夹在壁中</b></p></div>
+            </div>
+            <div class="opt-meta">TARGET <b>CAMP / FLAGTOWER</b> · 奇兵 3 档</div>
+          </article>
+
+          <article class="opt">
+            <div class="opt-top">
+              <span class="opt-code">B</span>
+              <h3>攻击营门</h3>
+              <span class="chip">粮 −3</span>
+            </div>
+            <div class="opt-body">
+              <div class="orow"><span class="lab">收益</span><p>破门再入，退路清楚；气 <b>+8</b></p></div>
+              <div class="orow r"><span class="lab r">风险</span><p>慢，给守军组织抵抗的时间；换旗封顶半赤，<b>只能惨胜</b></p></div>
+            </div>
+            <div class="opt-meta">TARGET <b>CAMP / GATE</b> · 换旗上限半赤</div>
+          </article>
+
+          <article class="opt c">
+            <div class="opt-top">
+              <span class="opt-code">C</span>
+              <h3>放火制造混乱</h3>
+              <span class="chip">粮 −3 / 得粮 0</span>
+            </div>
+            <div class="opt-body">
+              <div class="orow"><span class="lab">收益</span><p>守军自散（守军 <b>−1</b>），轻骑不扣档</p></div>
+              <div class="orow r"><span class="lab r">风险</span><p>火起即报信，赵军<b>回望更快</b>；营中粮草一并烧掉</p></div>
+            </div>
+            <div class="opt-meta">TARGET <b>CAMP / GRANARY</b> · 得粮 0</div>
+          </article>
+        </div>
+
+        <div class="opt-foot">
+          <span class="key">1</span><span class="key">2</span><span class="key">3</span>
+          <span>选择后立即结算，不设撤销</span>
+        </div>
+      </section>
+
+      <section class="panel quote">
+        <div class="q-body">
+          <div class="q-src"><i></i>原文卡 / SOURCE · 计篇<i></i></div>
+          <blockquote>攻其无备，<br><span>出其不意。</span></blockquote>
+          <p class="q-note">注：夺营不是杀敌，是夺节点；节点选错，两千人只是进来打了一场小仗。</p>
+          <p class="q-fine">《孙子兵法 · 计篇》（今本）·「旗台」为本作抽象节点，《史记》只记「壁」「帜」。</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>
